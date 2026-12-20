@@ -1,0 +1,46 @@
+{
+  "id": "/app",
+  "name": "Life OS",
+  "short_name": "Life OS",
+  "description": "Personal dashboard for finance, habits, and productivity.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0e19",
+  "theme_color": "#0a0e19",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/lifeos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lifeos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lifeos/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Assistant",
+      "url": "/app?to=assistant"
+    },
+    {
+      "name": "Finance",
+      "url": "/app?to=finance"
+    }
+  ]
+}

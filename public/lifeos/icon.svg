@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><clipPath id="r"><rect width="108" height="108" rx="24"/></clipPath><g clip-path="url(#r)">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#2E2580"/>
+      <stop offset="0.55" stop-color="#1C1757"/>
+      <stop offset="1" stop-color="#120E3D"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D98E"/>
+      <stop offset="1" stop-color="#E8BD5A"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(54 54) scale(0.92) translate(-54 -54)">
+    <g stroke="#E8BD5A" stroke-width="2.4" stroke-linecap="round" opacity="0.6">
+      <path d="M54 10 V20"/><path d="M54 88 V98"/><path d="M10 54 H20"/><path d="M88 54 H98"/><path d="M23 23 L30 30"/><path d="M85 23 L78 30"/><path d="M23 85 L30 78"/><path d="M85 85 L78 78"/>
+    </g>
+    <path d="M54 24 C56.4 44 59.6 50.6 74 54 C59.6 57.4 56.4 64 54 86 C51.6 64 48.4 57.4 34 54 C48.4 50.6 51.6 44 54 24Z" fill="url(#gold)"/>
+  </g></g></svg>

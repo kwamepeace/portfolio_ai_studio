@@ -1,0 +1,322 @@
+/* =====================================================================
+   LIFE OS — SIGN IN
+   Same language as the dashboard (Morph v5): a gradient hero with today's
+   Word, and a clean card for the form. Phone: hero on top, card rising over
+   it. Desktop: side by side. Follows the system theme unless the dashboard
+   theme was forced (data-theme, read from the same saved setting).
+   ===================================================================== */
+
+.os-login {
+  --l-paper: #f3f5fa;
+  --l-surface: #ffffff;
+  --l-field: #f1f4f9;
+  --l-ink: #0b1220;
+  --l-muted: #6b7489;
+  --l-rule: #e3e7ef;
+  --l-accent: #2457f5;
+  --l-neg: #e5484d;
+  --l-hero: linear-gradient(150deg, #4a78ff 0%, #2457f5 45%, #1a3fd0 100%);
+  --l-shadow: 0 30px 60px -24px rgba(16, 24, 48, .28);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--l-paper);
+  color: var(--l-ink);
+  --login-sans: "Plus Jakarta Sans";
+  --login-serif: "Lora";
+  font-family: var(--login-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+.os-login[data-theme="dark"] {
+  --l-paper: #0a0e19;
+  --l-surface: #121a2b;
+  --l-field: #182237;
+  --l-ink: #eef2fb;
+  --l-muted: #8a94ad;
+  --l-rule: #1f2a42;
+  --l-accent: #6383ff;
+  --l-neg: #ff6370;
+  --l-hero: linear-gradient(150deg, #4b55c8 0%, #3b6fc0 50%, #2a9d78 100%);
+  --l-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .os-login:not([data-theme="light"]) {
+    --l-paper: #0a0e19;
+    --l-surface: #121a2b;
+    --l-field: #182237;
+    --l-ink: #eef2fb;
+    --l-muted: #8a94ad;
+    --l-rule: #1f2a42;
+    --l-accent: #6383ff;
+    --l-neg: #ff6370;
+    --l-hero: linear-gradient(150deg, #4b55c8 0%, #3b6fc0 50%, #2a9d78 100%);
+    --l-shadow: 0 30px 60px -24px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+
+/* The portfolio's grain overlay and body background stay off this page. */
+body:has(.os-login)::before { display: none; }
+body:has(.os-login) { background: var(--l-paper, #0a0e19); }
+
+/* ── Hero ──────────────────────────────────────────────────────────── */
+.os-login-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  overflow: hidden;
+  padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.4rem 4.5rem;
+  background: var(--l-hero);
+  color: #fff;
+}
+.os-login-hero::before,
+.os-login-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.os-login-hero::before { top: -30%; right: -25%; width: 70vw; max-width: 520px; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 65%); }
+.os-login-hero::after { bottom: -35%; left: -20%; width: 60vw; max-width: 460px; aspect-ratio: 1; background: radial-gradient(circle, rgba(201, 154, 74, .28), transparent 65%); }
+.os-login-hero > * { position: relative; z-index: 1; }
+
+.os-login-brand { display: flex; align-items: center; gap: .75rem; }
+.os-login-brand strong { display: block; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+.os-login-brand small { font-size: .74rem; font-weight: 500; opacity: .8; }
+.os-login-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.os-login-word { max-width: 34rem; }
+.os-login-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.os-login-word blockquote {
+  margin: .9rem 0 .5rem;
+  font: italic 500 clamp(1.05rem, 4.2vw, 1.5rem)/1.5 var(--login-serif), Georgia, serif;
+}
+.os-login-word cite { font-size: .84rem; font-style: normal; font-weight: 700; opacity: .9; }
+.os-login-skel { display: flex; flex-direction: column; gap: .5rem; margin-top: .9rem; }
+.os-login-skel span { height: 14px; border-radius: 6px; background: rgba(255, 255, 255, .18); animation: os-login-pulse 1.4s ease-in-out infinite; }
+.os-login-skel span:last-child { width: 55%; }
+@keyframes os-login-pulse { 50% { opacity: .45; } }
+
+.os-login-points { display: none; margin: 0; padding: 0; list-style: none; }
+
+/* ── Card ──────────────────────────────────────────────────────────── */
+.os-login-card {
+  position: relative;
+  z-index: 2;
+  margin: -2.75rem .9rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  padding: 1.5rem 1.35rem 1.25rem;
+  border: 1px solid var(--l-rule);
+  border-radius: 26px;
+  background: var(--l-surface);
+  box-shadow: var(--l-shadow);
+}
+
+.os-login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--l-rule);
+  border-radius: 16px;
+  background: var(--l-field);
+}
+.os-login-tab {
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--l-muted);
+  font: 600 .88rem var(--login-sans), system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.os-login-tab:hover:not(.is-active):not(:disabled) {
+  color: var(--l-ink);
+}
+.os-login-tab.is-active {
+  background: var(--l-surface);
+  color: var(--l-ink);
+  font-weight: 700;
+  border-color: var(--l-rule);
+  box-shadow: 0 2px 8px -4px rgba(16, 24, 48, .18);
+}
+.os-login-tab:disabled { opacity: .6; cursor: not-allowed; }
+
+.os-login-card header p { margin: 0; color: var(--l-accent); font-size: .78rem; font-weight: 700; }
+.os-login-card h1 { margin: .15rem 0 .3rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; }
+.os-login-card header span { color: var(--l-muted); font-size: .88rem; }
+
+.os-login-form { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.2rem; }
+.os-login-field > span { display: block; margin-bottom: .35rem; color: var(--l-muted); font-size: .76rem; font-weight: 700; }
+.os-login-opt { font-style: normal; font-weight: 500; opacity: .75; }
+.os-login-field > div {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  height: 48px;
+  padding: 0 .4rem 0 1rem;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: var(--l-field);
+  color: var(--l-muted);
+  transition: border-color .15s, background .15s;
+}
+.os-login-field > div:focus-within { border-color: var(--l-accent); background: var(--l-surface); color: var(--l-accent); }
+.os-login-field > div.is-invalid { border-color: var(--l-neg); }
+.os-login-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--l-ink);
+  font: 500 1rem var(--login-sans), system-ui, sans-serif;
+  outline: none;
+}
+.os-login-field input::placeholder { color: var(--l-muted); opacity: .7; }
+.os-login-hint { display: block; margin-top: .35rem; color: var(--l-muted); font-size: .74rem; font-weight: 500; }
+.os-login-hint.is-error { color: var(--l-neg); font-weight: 600; }
+.os-login-eye { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 12px; background: transparent; color: var(--l-muted); cursor: pointer; }
+.os-login-eye:hover { color: var(--l-ink); }
+
+.os-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 0;
+  padding: .75rem .9rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--l-neg) 25%, transparent);
+  background: color-mix(in srgb, var(--l-neg) 10%, transparent);
+  color: var(--l-neg);
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.os-login-error i { margin-top: .15rem; }
+
+.os-login-info {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin: 0;
+  padding: .8rem .95rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--l-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--l-accent) 10%, transparent);
+  color: var(--l-ink);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+.os-login-info i { color: var(--l-accent); margin-top: .15rem; font-size: .95rem; }
+.os-login-info p { margin: 0; font-weight: 600; }
+.os-login-inline-btn {
+  margin-top: .45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--l-accent);
+  font: 700 .8rem var(--login-sans), system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.os-login-inline-btn:disabled { opacity: .6; cursor: progress; }
+
+.os-login-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  height: 54px;
+  margin-top: .3rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--l-accent);
+  color: #fff;
+  font: 700 1rem var(--login-sans), system-ui, sans-serif;
+  box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--l-accent) 80%, transparent);
+  cursor: pointer;
+  transition: transform .12s, filter .15s;
+}
+.os-login-submit:hover { filter: brightness(1.08); }
+.os-login-submit:active { transform: scale(.98); }
+.os-login-submit:disabled { opacity: .7; cursor: progress; }
+
+.os-login-switch {
+  margin-top: 1.1rem;
+  color: var(--l-muted);
+  font-size: .84rem;
+  font-weight: 500;
+  text-align: center;
+}
+.os-login-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--l-accent);
+  font: 700 .84rem var(--login-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.os-login-switch button:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.os-login-card footer { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--l-rule); color: var(--l-muted); font-size: .72rem; text-align: center; }
+
+.os-login-card.shake { animation: os-login-shake .5s cubic-bezier(.36, .07, .19, .97); }
+@keyframes os-login-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+/* ── Desktop: side by side ─────────────────────────────────────────── */
+@media (min-width: 900px) {
+  .os-login { grid-template-columns: minmax(0, 1.15fr) minmax(420px, .85fr); }
+  .os-login-hero { justify-content: space-between; padding: 3rem clamp(2.5rem, 5vw, 5rem); }
+  .os-login-word blockquote { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+  .os-login-points { display: flex; flex-direction: column; gap: .8rem; }
+  .os-login-points li { display: flex; align-items: center; gap: .75rem; font-size: .92rem; font-weight: 600; opacity: .92; }
+  .os-login-points i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: rgba(255, 255, 255, .16); }
+  .os-login-card { align-self: center; width: min(420px, calc(100% - 4rem)); margin: 1.5rem auto; padding: 1.85rem 1.85rem 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-login *, .os-login *::before, .os-login *::after { animation: none !important; transition: none !important; }
+}
+
+/* Brand mark: the Radiant Morning Star instead of the "KP" letters. */
+.os-login-mark {
+  background: url("/lifeos/icon.svg") center / cover no-repeat;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45);
+  color: transparent;
+  font-size: 0;
+}

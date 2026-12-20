@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lifeos_paper">#F3F5FA</color>
+    <color name="lifeos_accent">#6383FF</color>
+
+    <style name="Theme.LifeOS" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lifeos_paper</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.LifeOS.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/lifeos_paper</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.LifeOS</item>
+    </style>
+</resources>

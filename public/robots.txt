@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gate/
+Disallow: /api/gate/
+
+Sitemap: https://elvisnkrumah.dev/sitemap.xml

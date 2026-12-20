@@ -1,0 +1,38 @@
+name: Frontend Design Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/**/*.css"
+      - "src/**/*.tsx"
+      - "src/**/*.ts"
+      - "public/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  frontend-design-review:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Frontend Design Review (Claude)
+        uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          review_type: ui_ux
+          focus_areas: |
+            - Mobile responsiveness: verify no overflow-x at 320px, 375px, 414px
+            - Glassmorphism: check backdrop-filter, border, and background consistency
+            - Accessibility: color contrast, aria labels, keyboard navigation
+            - Animation performance: prefer CSS transitions over JS animations
+            - CSS variable usage: ensure --primary, --secondary, --accent are used consistently
+            - No hardcoded pixel widths that could cause horizontal scroll

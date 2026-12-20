@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app_name is set per build type in app/build.gradle.kts. -->
+<resources>
+    <string name="widget_word_desc">Today\'s verse, theme and reference</string>
+    <string name="widget_balance_desc">Your total balance and MoMo, Bank and Cash</string>
+    <string name="tile_add">Add transaction</string>
+</resources>

@@ -1,0 +1,32 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Claude Code Review
+        uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          review_type: security_and_quality
+          focus_areas: |
+            - Security: check for GATE_SLUG or admin route exposure in client bundles
+            - Encryption: verify AES-256-GCM IV/salt are unique per operation
+            - RLS: confirm all new Supabase tables have row-level security policies
+            - Mobile: check for overflow-x issues or fixed-width elements
+            - TypeScript: flag any 'any' types in strict mode code

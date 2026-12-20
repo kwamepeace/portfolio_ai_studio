@@ -1,0 +1,53 @@
+# Next.js build output
+.next/
+out/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables (keep .env.example if needed)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# VS Code
+.vscode/settings.json
+
+# TypeScript build info
+*.tsbuildinfo
+
+# PWA service worker (auto-generated)
+public/sw.js
+public/sw.js.map
+public/workbox-*.js
+public/workbox-*.js.map
+public/worker-*.js
+public/worker-*.js.map
+
+# Misc build outputs
+dist/
+
+.agents
+.skills
+skills-lock.json
+
+# JVM crash dumps (Android/Capacitor tooling)
+hs_err_pid*.log
+replay_pid*.log
+
+# Personal data exports — keep out of the repo
+Finance.xlsx
+*.xlsx
